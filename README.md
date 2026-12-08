@@ -142,7 +142,7 @@ API: `http://127.0.0.1:1234/v1` with `Authorization: Bearer <key>`.
 | `qwen-flash-next` | Gufo | dflash2 | 32k | UD-Q4_K_XL | ~104 GB |
 | `qwen38-27b-q4` | Gufo | dflash2 | 128k | UD-Q4_K_XL | |
 | `qwen38-27b-q8` | Gufo | dflash2 | 128k | UD-Q8_K_XL | |
-| `qwen4-35b-a3b` | Gufo | mtp | 32k | UD-Q4_K_XL | built-in MTP head |
+| `qwen4-35b-a3b` | Gufo | mtp | 1M | UD-Q4_K_XL | built-in MTP head |
 
 GGUFs live under `~/.lmstudio/models`; Gufo mounts that directory as `/models`.
 `models-audio/` holds the voxtral text model + projector.
