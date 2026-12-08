@@ -1,0 +1,21 @@
+# EXAMPLE ONLY — not loaded (this is a .txt). Copy to models.d/<id>.yaml to use.
+# llama-swap has NO engine field: the engine is whatever `cmd` runs.
+# Gufo entry cmd starts with ${gufo} (podman ... gufo serve); a llama.cpp entry
+# runs the llama-server binary directly, as below.
+
+models:
+  glm-5.3-flash:
+    cmd: |
+      /home/donztobs/AI/llama-swap/engines/llamacpp/bin/llama-server
+      --host 127.0.0.1 --port ${PORT}
+      --model /home/donztobs/.lmstudio/models/bartowski/GLM-5.3-Flash-BF16-GGUF/GLM-5.3-Flash-BF16-IQ2_XS/GLM-5.3-Flash-BF16-IQ2_XS-00001-of-00003.gguf
+      --ctx-size 98304 --n-gpu-layers 999 --parallel 1
+      --cache-type-k q8_0 --cache-type-v q8_0
+      --jinja -fa on --load-mode none --alias glm-5.3-flash
+    env:
+      - HSA_OVERRIDE_GFX_VERSION=11.5.1
+      - ROCBLAS_USE_HIPBLASLT=1
+      - LD_LIBRARY_PATH=/home/donztobs/AI/llama-swap/engines/llamacpp/bin
+    checkEndpoint: /health
+    useModelName: glm-5.3-flash
+    ttl: 900

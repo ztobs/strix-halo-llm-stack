@@ -1,0 +1,33 @@
+# Example llama-swap configuration for the Strix Halo stack.
+# Copy to config.yaml, replace API keys and paths, then restart llama-swap.
+# Never commit the real config.yaml (it contains API keys).
+# llama-swap does not expand ~/$HOME in cmd/--model/env/macros, so paths are absolute;
+# adjust /home/donztobs below for your user.
+#
+healthCheckTimeout: 600
+logLevel: info
+startPort: 5800
+globalTTL: 900
+unloadTimeout: 120
+maxRequestBodyMB: 250
+sendLoadingState: true
+captureBuffer: 0
+
+macros:
+  gufo: >
+    podman run --rm --replace --name ${MODEL_ID}
+    --network host
+    --userns=keep-id:uid=1000,gid=1000
+    --group-add keep-groups
+    --device /dev/kfd --device /dev/dri --device /dev/accel/accel0
+    --ulimit memlock=-1
+    --security-opt seccomp=unconfined
+    --security-opt label=disable
+    -v /home/donztobs/.lmstudio/models:/models:ro
+    -v /home/donztobs/gufo-data:/home/gufo/.local/share/gufo
+    -v /home/donztobs/.cache/gufo-swap:/cache
+    ghcr.io/gufo-org/toolboxes/gufo-runtime:latest
+    gufo serve --host 127.0.0.1 --port ${PORT}
+
+apiKeys:
+  - "REPLACE_WITH_API_KEY"

@@ -1,0 +1,27 @@
+models:
+  voxtral-realtime:
+    cmd: |
+      /home/donztobs/AI/llama-swap/engines/llamacpp/bin/llama-server
+      --host 127.0.0.1 --port ${PORT}
+      --model /home/donztobs/AI/llama-swap/models-audio/voxtral/Voxtral-Mini-4B-Realtime-2602-Q4_K_M.gguf
+      --batch-size 512
+      --cache-reuse 256
+      --cache-type-k f16
+      --cache-type-v f16
+      --ctx-size 8192
+      --mmproj /home/donztobs/AI/llama-swap/models-audio/voxtral/mmproj-Voxtral-Mini-4B-Realtime-2602-Q8_0.gguf
+      --n-gpu-layers 999
+      --parallel 1
+      --spec-draft-n-min 2
+      --spec-type none
+      --threads 4
+      --ubatch-size 512
+      --jinja -fa on --load-mode none --media-allow-private-urls
+      --alias voxtral-realtime
+    env:
+      - HSA_OVERRIDE_GFX_VERSION=11.5.1
+      - ROCBLAS_USE_HIPBLASLT=1
+      - LD_LIBRARY_PATH=/home/donztobs/AI/llama-swap/engines/llamacpp/bin
+    checkEndpoint: /health
+    useModelName: voxtral-realtime
+    ttl: 900

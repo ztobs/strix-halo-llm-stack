@@ -1,0 +1,16 @@
+models:
+  qwen-flash-next:
+    cmd: |
+      ${gufo} llm
+      --model /models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf
+      --speculative dflash2
+      --dflash-model /models/draft/Qwen3.8-Flash-Next-DFlash2-Q4_K_M.gguf
+      --mmproj /models/unsloth/Qwen3.8-Flash-Next-GGUF/mmproj-BF16.gguf
+      --context 32768
+      --sessions 1
+      --cache-disk /cache
+      --served-model-name qwen-flash-next
+    checkEndpoint: /ready
+    useModelName: qwen-flash-next
+    cmdStop: podman stop -t 30 ${MODEL_ID}
+    ttl: 900

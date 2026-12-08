@@ -1,0 +1,27 @@
+models:
+  LFM3-Omni-2B:
+    cmd: |
+      /home/donztobs/AI/llama-swap/engines/llamacpp/bin/llama-server
+      --host 127.0.0.1 --port ${PORT}
+      --model /home/donztobs/.lmstudio/models/LiquidAI/LFM3-Omni-2B-GGUF/LFM3-Omni-2B-Q8_0.gguf
+      --batch-size 512
+      --cache-reuse 256
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --ctx-size 32768
+      --mmproj /home/donztobs/.lmstudio/models/LiquidAI/LFM3-Omni-2B-GGUF/mmproj-LFM3-Omni-2B-Q8_0.gguf
+      --n-gpu-layers 999
+      --parallel 1
+      --spec-draft-n-min 2
+      --spec-type none
+      --threads 4
+      --ubatch-size 512
+      --jinja -fa on --load-mode none --media-allow-private-urls
+      --alias LFM3-Omni-2B
+    env:
+      - HSA_OVERRIDE_GFX_VERSION=11.5.1
+      - ROCBLAS_USE_HIPBLASLT=1
+      - LD_LIBRARY_PATH=/home/donztobs/AI/llama-swap/engines/llamacpp/bin
+    checkEndpoint: /health
+    useModelName: LFM3-Omni-2B
+    ttl: 900

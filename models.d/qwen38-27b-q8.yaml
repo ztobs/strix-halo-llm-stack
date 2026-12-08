@@ -1,0 +1,16 @@
+models:
+  qwen38-27b-q8:
+    cmd: |
+      ${gufo} llm
+      --model /models/unsloth/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q8_K_XL.gguf
+      --mmproj /models/unsloth/Qwen3.8-27B-GGUF/mmproj-BF16.gguf
+      --speculative dflash2
+      --dflash-model /models/draft/Qwen3.8-27B-DFlash2-Q4_K_M.gguf
+      --context 131072
+      --sessions 1
+      --cache-disk /cache
+      --served-model-name qwen38-27b-q8
+    checkEndpoint: /ready
+    useModelName: qwen38-27b-q8
+    cmdStop: podman stop -t 30 ${MODEL_ID}
+    ttl: 900

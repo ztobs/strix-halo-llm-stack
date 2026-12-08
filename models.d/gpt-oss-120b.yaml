@@ -1,0 +1,35 @@
+models:
+  gpt-oss-120b:
+    cmd: |
+      /home/donztobs/AI/llama-swap/engines/llamacpp/bin/llama-server
+      --host 127.0.0.1 --port ${PORT}
+      --model /home/donztobs/.lmstudio/models/lmstudio-community/gpt-oss-120b-GGUF/gpt-oss-120b-MXFP4-00001-of-00002.gguf
+      --ctx-size 100000
+      --n-gpu-layers 999
+      --parallel 1
+      --batch-size 512
+      --ubatch-size 512
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --threads 4
+      --cache-reuse 256
+      --cache-ram 16384
+      -fa on
+      --temperature 1.0
+      --top-k 20
+      --top-p 0.95
+      --min-p 0.0
+      --presence-penalty 1.5
+      --repeat-penalty 1.0
+      --reasoning auto
+      --spec-type ngram-simple
+      --spec-draft-n-min 2
+      --jinja --load-mode none --media-allow-private-urls
+      --alias gpt-oss-120b
+    env:
+      - HSA_OVERRIDE_GFX_VERSION=11.5.1
+      - ROCBLAS_USE_HIPBLASLT=1
+      - LD_LIBRARY_PATH=/home/donztobs/AI/llama-swap/engines/llamacpp/bin
+    checkEndpoint: /health
+    useModelName: gpt-oss-120b
+    ttl: 900

@@ -1,0 +1,19 @@
+bin/
+# Downloaded engine binaries / ROCm libraries
+engines/*
+!engines/README.md
+
+# Model weights (multi-GB GGUF)
+models-audio/
+*.gguf
+
+# Secrets
+config.yaml
+
+# Runtime and backups
+*.log
+*.bak
+*.bak-*
+*.bak.*
+backups-*/
+__pycache__/

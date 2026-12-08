@@ -1,0 +1,16 @@
+[Unit]
+Description=llama-swap (unified Gufo + llama.cpp, :1234)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/AI/llama-swap
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/AI/llama-swap/bin/llama-swap -config %h/AI/llama-swap/config.yaml -config-dir %h/AI/llama-swap/models.d -listen 0.0.0.0:1234 -watch-config
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=120
+
+[Install]
+WantedBy=default.target

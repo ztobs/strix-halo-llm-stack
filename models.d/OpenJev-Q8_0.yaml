@@ -1,0 +1,36 @@
+models:
+  OpenJev-Q8_0:
+    cmd: |
+      /home/donztobs/AI/llama-swap/engines/llamacpp/bin/llama-server
+      --host 127.0.0.1 --port ${PORT}
+      --model /home/donztobs/.lmstudio/models/ggml-org/OpenJev-GGUF/OpenJev-Q8_0.gguf
+      --batch-size 512
+      --cache-reuse 256
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --ctx-size 65536
+      --draft-p-min 0.75
+      --min-p 0.0
+      --mmproj /home/donztobs/.lmstudio/models/ggml-org/OpenJev-GGUF/mmproj-OpenJev-Q8_0.gguf
+      --n-gpu-layers 999
+      --parallel 1
+      --presence-penalty 1.5
+      --reasoning auto
+      --repeat-penalty 1.0
+      --spec-draft-n-max 16
+      --spec-draft-n-min 2
+      --spec-type none
+      --temperature 1.0
+      --threads 4
+      --top-k 20
+      --top-p 0.95
+      --ubatch-size 512
+      --jinja -fa on --load-mode none --media-allow-private-urls
+      --alias OpenJev-Q8_0
+    env:
+      - HSA_OVERRIDE_GFX_VERSION=11.5.1
+      - ROCBLAS_USE_HIPBLASLT=1
+      - LD_LIBRARY_PATH=/home/donztobs/AI/llama-swap/engines/llamacpp/bin
+    checkEndpoint: /health
+    useModelName: OpenJev-Q8_0
+    ttl: 900
