@@ -11,7 +11,7 @@ Both engines share one OpenAI-compatible endpoint on `:1234`, one API-key list, 
 Gufo extensions and updates.
 
 - **Repo**: <https://github.com/ztobs/strix-halo-llm-stack>
-- **Current stack**: llama-swap v279 · llama.cpp Lemonade b1394 (build 12900) · Gufo 0.40.0
+- **Current stack**: llama-swap v280 · llama.cpp Lemonade b1401 (build 13069) · Gufo 0.40.0
 
 ## Contents
 
@@ -306,7 +306,8 @@ llm_updates
 
 Shows installed vs latest, one aggregated changelog per engine (all pending releases merged and
 deduplicated), exact pending counts, and a total. TUI **[16] → [4]** is the same. Counts are
-release-level: `b1394 → b1401` reports 7 Lemonade builds even though the update is one action.
+release-level: several Lemonade builds can sit between the installed tag and the latest, even
+though the update is one action.
 A Gufo digest change without a version bump counts as an image rebuild.
 
 Pinning:
